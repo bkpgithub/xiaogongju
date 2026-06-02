@@ -6,6 +6,9 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Last Update](https://img.shields.io/badge/更新-2026--06--05-brightgreen.svg)]()
 
+> 这些工具都是平时工作里顺手攒下来的小脚本，开源分享出来。**如有需要，直接 clone 取用就好**——单个 `.py` 文件也能单独拎出来用。  
+> 不追求 star 数量，只希望能帮到你省一点时间、少踩一点坑。有问题欢迎提 Issue，一起让它更好用。
+
 ## 项目简介
 
 `gitxiaogongju` 收录 **14 个** CLI 小工具：9 个基础工具仅依赖标准库；5 个文档转换工具需 `pip install -r requirements.txt`。
