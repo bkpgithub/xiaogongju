@@ -1,117 +1,111 @@
 # Changelog
 
-本文件记录 gitxiaogongju 的版本变更。
+---
 
-格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
+## [0.9.0] - 2026-06-05
+
+### Added
+- 新增 **excel2word**：Excel (.xlsx) 转 Word (.docx)
+- 新增 **word2pdf**：Word 转 PDF（Windows + Microsoft Word）
+- 新增 **pdf2img**：PDF 每页导出 PNG/JPG
+- 新增 **img2pdf**：多图合并为 PDF
+- 新增 **pdfmerge**：多个 PDF 按序合并
+- 更新 requirements.txt（openpyxl / python-docx / pymupdf / comtypes）
+
+### Changed
+- README 区分「标准库工具」与「文档转换工具」
+- 工具总数扩展至 14 个
 
 ---
 
 ## [0.8.0] - 2026-06-03
 
 ### Added
-- 新增 **urltool**：URL 编解码、Base64 转换
-- 新增 **dupfind**：重复文件扫描与空间估算
-- 新增 **csvpeek**：CSV 预览、统计、列筛选
-- 新增 **pwdgen**：安全随机密码生成
-
-### Changed
-- 更新 README / GUIDE，工具总数扩展至 9 个
-- 拉长版本历史，完善 2026-02 至今的迭代记录
+- urltool / dupfind / csvpeek / pwdgen 四个基础工具
 
 ---
 
 ## [0.5.0] - 2026-06-02
 
 ### Added
-- loggrep 新增 `--stats` 日志级别统计
+- loggrep `--stats` 日志级别统计
 
 ### Fixed
-- 修复 GUIDE.md 中文编码损坏问题
-- 修复 jsonfmt / renamer UTF-8 编码与 `__version__` 声明位置
+- GUIDE.md 中文编码修复
 
 ---
 
 ## [0.4.0] - 2026-05-25
 
 ### Added
-- 为全部工具编写 USAGE.md 详细使用文档
-- 新增 docs/GUIDE.md 综合说明文档
-
-### Fixed
-- tsconv 修复毫秒时间戳识别
-- renamer 增加目标文件名冲突检测
+- 全部工具 USAGE 文档与 docs/GUIDE.md
 
 ---
 
 ## [0.3.4] - 2026-05-02
 
 ### Added
-- 新增 **pwdgen** 工具：随机密码生成，支持自定义字符集
+- **pwdgen** 密码生成工具
 
 ---
 
 ## [0.3.3] - 2026-04-22
 
 ### Added
-- 新增 **csvpeek** 工具：CSV 预览、统计、列筛选
+- **csvpeek** CSV 分析工具
 
 ---
 
 ## [0.3.2] - 2026-04-12
 
 ### Added
-- 新增 **dupfind** 工具：按 MD5 查找重复文件
+- **dupfind** 重复文件查找
 
 ---
 
 ## [0.3.1] - 2026-04-02
 
 ### Added
-- 新增 **urltool** 工具：URL 编解码与 Base64 转换
+- **urltool** URL/Base64 工具
 
 ---
 
 ## [0.3.0] - 2026-03-14
 
 ### Added
-- 新增 **hashcheck** 工具：MD5/SHA1/SHA256/SHA512 哈希计算与校验
+- **hashcheck** 哈希校验工具
 
 ---
 
 ## [0.2.0] - 2026-03-22
 
 ### Added
-- 新增 **loggrep** 工具：日志关键字/正则检索、tail、反向匹配
-
-### Changed
-- jsonfmt 增加 `--sort-keys` 选项
-- renamer 增加 `-y/--yes` 跳过确认
+- **loggrep** 日志检索工具
 
 ---
 
 ## [0.1.0] - 2026-03-05
 
 ### Added
-- 新增 **tsconv** 工具：Unix 时间戳与日期互转，支持时区
+- **tsconv** 时间戳转换工具
 
 ---
 
 ## [0.0.2] - 2026-02-26
 
 ### Added
-- 新增 **renamer** 工具：正则替换与序号命名，支持 `--dry-run`
+- **renamer** 批量重命名工具
 
 ---
 
 ## [0.0.1] - 2026-02-18
 
 ### Added
-- 项目初始化
-- 新增 **jsonfmt** 工具：JSON 格式化、压缩、校验
-- 添加 .gitignore、requirements.txt、LICENSE
+- 项目初始化，**jsonfmt** 首个工具
 
 ---
 
+[0.9.0]: #090---2026-06-05
 [0.8.0]: #080---2026-06-03
 [0.5.0]: #050---2026-06-02
 [0.4.0]: #040---2026-05-25

@@ -1,85 +1,82 @@
 # 综合说明文档
 
-本文档是 `gitxiaogongju` 项目的完整说明，涵盖安装部署、使用约定、工具选型与最佳实践。
+本文档是 `gitxiaogongju` 项目的完整说明。
 
 ---
 
 ## 1. 项目背景
 
-在日常开发和运维中，经常需要处理 JSON 格式化、批量重命名、时间戳转换、文件校验、日志检索、编码转换、重复文件清理等重复性任务。本项目将这些场景封装为独立的 Python CLI 工具，特点如下：
+本项目包含 **14 个** CLI 工具：
 
-- **零依赖**：全部基于 Python 标准库
-- **单文件运行**：每个工具一个 `.py` 文件，方便复制分发
-- **文档齐全**：每个工具均有 README + USAGE 双文档
-- **跨平台**：Windows / macOS / Linux 通用
+- **基础工具（9 个）**：仅使用 Python 标准库
+- **文档转换（5 个）**：需 `pip install -r requirements.txt`
 
 ---
 
-## 2. 安装与部署
-
-### 2.1 获取代码
+## 2. 安装
 
 ```bash
 git clone https://github.com/bkpgithub/xiaogongju.git
 cd xiaogongju
-```
-
-### 2.2 验证环境
-
-```bash
-python --version
-# 需要 Python 3.10+
+pip install -r requirements.txt
 ```
 
 ---
 
-## 3. 工具选型指南
+## 3. 工具选型
 
-| 你想做什么 | 推荐工具 | 典型命令 |
-|-----------|---------|---------|
-| 美化/压缩 JSON | jsonfmt | `python jsonfmt.py data.json` |
-| 批量改文件名 | renamer | `python renamer.py ./dir --dry-run` |
-| 调试 timestamp | tsconv | `python tsconv.py 1748851200` |
-| 验证文件哈希 | hashcheck | `python hashcheck.py file.zip` |
-| 日志找 ERROR | loggrep | `python loggrep.py app.log -k ERROR` |
-| URL/Base64 转换 | urltool | `python urltool.py "中文" -m url-encode` |
-| 找重复文件 | dupfind | `python dupfind.py ./downloads --summary` |
-| 预览 CSV | csvpeek | `python csvpeek.py data.csv --stats` |
-| 生成随机密码 | pwdgen | `python pwdgen.py -l 20 --symbol` |
+### 基础工具
 
----
+| 场景 | 工具 | 命令 |
+|------|------|------|
+| JSON 格式化 | jsonfmt | `python jsonfmt.py data.json` |
+| 批量重命名 | renamer | `python renamer.py ./dir --dry-run` |
+| 时间戳转换 | tsconv | `python tsconv.py 1748851200` |
+| 文件哈希 | hashcheck | `python hashcheck.py file.zip` |
+| 日志检索 | loggrep | `python loggrep.py app.log -k ERROR` |
+| URL/Base64 | urltool | `python urltool.py text -m url-encode` |
+| 重复文件 | dupfind | `python dupfind.py ./dir --summary` |
+| CSV 预览 | csvpeek | `python csvpeek.py data.csv` |
+| 密码生成 | pwdgen | `python pwdgen.py -l 16 --symbol` |
 
-## 4. 通用约定
+### 文档转换
 
-| 退出码 | 含义 |
-|--------|------|
-| 0 | 成功 |
-| 1 | 参数错误 / 文件不存在 |
-
----
-
-## 5. 各工具文档链接
-
-| 工具 | 简介 | 详细用法 |
-|------|------|---------|
-| jsonfmt | [README](../tools/jsonfmt/README.md) | [USAGE](../tools/jsonfmt/USAGE.md) |
-| renamer | [README](../tools/renamer/README.md) | [USAGE](../tools/renamer/USAGE.md) |
-| tsconv | [README](../tools/tsconv/README.md) | [USAGE](../tools/tsconv/USAGE.md) |
-| hashcheck | [README](../tools/hashcheck/README.md) | [USAGE](../tools/hashcheck/USAGE.md) |
-| loggrep | [README](../tools/loggrep/README.md) | [USAGE](../tools/loggrep/USAGE.md) |
-| urltool | [README](../tools/urltool/README.md) | [USAGE](../tools/urltool/USAGE.md) |
-| dupfind | [README](../tools/dupfind/README.md) | [USAGE](../tools/dupfind/USAGE.md) |
-| csvpeek | [README](../tools/csvpeek/README.md) | [USAGE](../tools/csvpeek/USAGE.md) |
-| pwdgen | [README](../tools/pwdgen/README.md) | [USAGE](../tools/pwdgen/USAGE.md) |
+| 场景 | 工具 | 命令 |
+|------|------|------|
+| Excel → Word | excel2word | `python excel2word.py data.xlsx` |
+| Word → PDF | word2pdf | `python word2pdf.py report.docx` |
+| PDF → 图片 | pdf2img | `python pdf2img.py doc.pdf --dpi 200` |
+| 图片 → PDF | img2pdf | `python img2pdf.py a.png b.png -o out.pdf` |
+| 合并 PDF | pdfmerge | `python pdfmerge.py a.pdf b.pdf -o all.pdf` |
 
 ---
 
-## 6. 版本与维护
+## 4. 文档链接
 
-- 当前版本：**v0.8.0**（2026-06-03）
-- 变更详情见 [CHANGELOG.md](../CHANGELOG.md)
-- 项目自 2026-02 起持续迭代
+| 工具 | README | USAGE |
+|------|--------|-------|
+| jsonfmt | [link](../tools/jsonfmt/README.md) | [link](../tools/jsonfmt/USAGE.md) |
+| renamer | [link](../tools/renamer/README.md) | [link](../tools/renamer/USAGE.md) |
+| tsconv | [link](../tools/tsconv/README.md) | [link](../tools/tsconv/USAGE.md) |
+| hashcheck | [link](../tools/hashcheck/README.md) | [link](../tools/hashcheck/USAGE.md) |
+| loggrep | [link](../tools/loggrep/README.md) | [link](../tools/loggrep/USAGE.md) |
+| urltool | [link](../tools/urltool/README.md) | [link](../tools/urltool/USAGE.md) |
+| dupfind | [link](../tools/dupfind/README.md) | [link](../tools/dupfind/USAGE.md) |
+| csvpeek | [link](../tools/csvpeek/README.md) | [link](../tools/csvpeek/USAGE.md) |
+| pwdgen | [link](../tools/pwdgen/README.md) | [link](../tools/pwdgen/USAGE.md) |
+| excel2word | [link](../tools/excel2word/README.md) | [link](../tools/excel2word/USAGE.md) |
+| word2pdf | [link](../tools/word2pdf/README.md) | [link](../tools/word2pdf/USAGE.md) |
+| pdf2img | [link](../tools/pdf2img/README.md) | [link](../tools/pdf2img/USAGE.md) |
+| img2pdf | [link](../tools/img2pdf/README.md) | [link](../tools/img2pdf/USAGE.md) |
+| pdfmerge | [link](../tools/pdfmerge/README.md) | [link](../tools/pdfmerge/USAGE.md) |
 
 ---
 
-*最后更新：2026-06-03*
+## 5. 版本
+
+- 当前版本：**v0.9.0**（2026-06-05）
+- 详见 [CHANGELOG.md](../CHANGELOG.md)
+
+---
+
+*最后更新：2026-06-05*
